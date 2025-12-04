@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <title>Bank Transfer Menu</title>
+  <style>
+    :root {
+      --primary: #5f2c82;
+      --primary-hover: #6a44e0;
+      --bg: #f1f3f5;
+      --card-bg: #ffffff;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--bg);
+      height: 100vh;
+<!--      display: flex;-->
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      width: 90%;
+      max-width: 400px;
+      background: var(--card-bg);
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      text-align: center;
+<!--      margin:50px 50px 0 70px;-->
+    }
+    .header {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 25px;
+    }
+    label {
+      display: block;
+      margin-bottom: 12px;
+      font-weight: 600;
+      color: #444;
+    }
+    .btn {
+      display: block;
+      width: 80%;
+      max-width: 280px;
+      margin: 12px auto;
+      padding: 14px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1rem;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.1s, box-shadow 0.3s;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+    }
+              .phonepe{
+  background:linear-gradient(90deg, #5f2c82, #49a09d);
+  color:white;
+  display:flex;
+justify-content:space-between;
+padding:15px;
+margin-bottom:20px;
+border-radius: 10px 10px 10px 10px;
+
+  }
+  .phone{
+  font-size:40px;
+  font-family:serif;
+  }
+  .div1{
+  display:flex;
+      justify-content: flex-end;
+    align-items: center;
+margin-right:5%;
+  }
+  .login{
+  margin-right:10%;
+  }
+  .login button{
+  background:white;
+  margin-right:3%;
+  padding: 12px;
+font-size:17px;
+font-weight:600;
+border-radius:20px;
+border:none;
+color:#5f2c82;
+  }
+  .login button:hover{
+  background:#5f2c82;
+  color:white;
+  }
+  .register button{
+  background:white;
+  margin-right:5%;
+  padding: 12px;
+  font-size:17px;
+  font-weight:600;
+border-radius:20px;
+border:none;
+color:#5f2c82;
+  }
+  .register button:hover{
+  background:#5f2c82;
+  color:white;
+  }
+  .footer{
+  background:#5f2c82;
+  color:white;
+border-radius: 10px 10px 10px 10px;
+margin-top:5px;
+position:sticky;
+bottom:0;
+  }
+  .footer a{
+  padding: 10px 30px;
+  }
+  .footer div{
+  display:flex;
+  justify-content:center;
+  }
+
+  .footer button{
+  border:none;
+  background: white;
+  color:#5f2c82;
+   padding: 10px 16px;
+  border-radius: 10px 10px 10px 10px;
+
+  }
+      .div{
+        display:flex;
+       justify-content:center;
+       margin-top:5%;
+       margin-bottom:5%;
+      }
+  </style>
+</head>
+<body>
+<div class="phonepe">
+     <a href="home" style="color:white;text-decoration:none;"><div class="phone">
+       Phonepe
+     </div></a>
+<!--      <div class="div1">-->
+<!--        <div class="login"><a href="login-page"><button type="submit">Login</button></a></div>-->
+<!--        <div class="register"><a href="registration"><button type="Submit">Register</button></a></div>-->
+<!--      </div>-->
+
+    </div>
+<div class="div">
+  <div class="container">
+    <div class="header">🏦 Bank Transfer</div>
+    <label>Select Transfer Option</label>
+      <form action="bank-transfer-self" method="POST">
+           {% csrf_token %}
+       <button class="btn">To Self Account</button>
+      </form>
+       <form action="bank-other-account" method="POST">
+           {% csrf_token %}
+          <button class="btn">To Other Account</button>
+       </form>
+      <form action="bank-upi-id" method="POST">
+                {% csrf_token %}
+          <button class="btn">To UPI ID</button>
+      </form>
+  </div>
+</div>
+<div class="footer">
+      <div>
+      <a href="home"><button style="font-size:large;"><i class="fa fa-home"><br> Home</i></button></a>
+      <a href="search-page"><button style="font-size:large;"><i class="fa fa-search"><br> Search</i></button></a>
+      <a href="scanner"><button style="font-size:35px;"><i class='fa fa-qrcode'></i></button></a>
+      <a href="alert-page"><button style="font-size:large;"><i class="fa fa-bell"><br> Alerts</i></button></a>
+      <a href="history"><button style="font-size:large;"><i class='fa fa-history'><br> History</i></button></a>
+</div>
+      </div>
+
+  <script>
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-target');
+        window.location.href = target;
+      });
+    });
+  </script>
+</body>
+</html>

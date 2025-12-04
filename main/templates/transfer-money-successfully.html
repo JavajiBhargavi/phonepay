@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Recharge Successful - PhonePe</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" />
+
+  <style>
+    :root {
+      --primary: #4c2edf;
+      --accent: #a1887f;
+      --bg: #f1f3f5;
+      --success: #4caf50;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--bg);
+<!--      display: flex;-->
+<!--      align-items: center;-->
+<!--      justify-content: center;-->
+      height: 100vh;
+    }
+    .success{
+    display:flex;
+     align-items: center;
+      justify-content: center;
+      margin:60px 0 60px 0;
+    }
+    .success-box {
+      background: white;
+      padding: 60px 50px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 500px;
+      width: 100%;
+
+
+
+    }
+
+    .success-icon {
+      font-size: 70px;
+      color: #5f2c82;
+      margin-bottom: 15px;
+    }
+
+    .success-message {
+      font-size: 25px;
+      font-weight: bold;
+      color: #5f2c82;
+    }
+
+    .success-details {
+      margin-top: 10px;
+      font-size: 16px;
+      color: #555;
+    }
+
+    .back-btn {
+      margin-top: 30px;
+      background:#5f2c82;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+<!--    .back-btn:hover {-->
+<!--      background: #8d6e63;-->
+<!--    }-->
+      .phonepe{
+  background:linear-gradient(90deg, #5f2c82, #49a09d);
+  color:white;
+  display:flex;
+justify-content:space-between;
+padding:15px;
+margin-bottom:20px;
+border-radius: 10px 10px 10px 10px;
+
+  }
+  .phone{
+  font-size:40px;
+  font-family:serif;
+  }
+  .div1{
+  display:flex;
+      justify-content: flex-end;
+    align-items: center;
+margin-right:5%;
+  }
+  .login{
+  margin-right:10%;
+  }
+  .login button{
+  background:white;
+  margin-right:3%;
+  padding: 12px;
+font-size:17px;
+font-weight:600;
+border-radius:20px;
+border:none;
+color:#5f2c82;
+  }
+  .login button:hover{
+  background:#5f2c82;
+  color:white;
+  }
+  .register button{
+  background:white;
+  margin-right:5%;
+  padding: 12px;
+  font-size:17px;
+  font-weight:600;
+border-radius:20px;
+border:none;
+color:#5f2c82;
+  }
+  .register button:hover{
+  background:#5f2c82;
+  color:white;
+  }
+  .footer{
+  background:#5f2c82;
+  color:white;
+border-radius: 10px 10px 10px 10px;
+margin-top:5px;
+position:sticky;
+bottom:0;
+  }
+  .footer a{
+  padding: 10px 30px;
+  }
+  .footer div{
+  display:flex;
+  justify-content:center;
+  }
+
+  .footer button{
+  border:none;
+  background: white;
+  color:#5f2c82;
+   padding: 10px 16px;
+  border-radius: 10px 10px 10px 10px;
+
+  }
+
+       .plans {
+<!--      display: grid;-->
+<!--      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));-->
+<!--      gap: 15px;-->
+      margin-top: 20px;
+
+    }
+
+    .plan-card {
+      background: #f1f3f5;
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      margin-top:20px;
+    }
+
+    .plan-price {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .plan-details {
+      font-size: 14px;
+      margin: 10px 0;
+    }
+
+    .recharge-btn {
+      background: #5f2c82;
+      color: white;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+   .details{
+    background:#e8eaf6;
+    border-radius: 20px;
+     padding:20px 20px;
+     font-size:20px;
+   }
+      .details div{
+       display:flex;
+       justify-content:space-between;
+
+      }
+  </style>
+</head>
+<body>
+mobile={{mobile}}
+amount={{amount}}
+upi_id={{upi_id}}
+<div class="phonepe">
+     <a href="home" style="color:white;text-decoration:none;"><div class="phone">
+       Phonepe
+     </div></a>
+<!--      <div class="div1">-->
+<!--        <div class="login"><a href="login-page"><button type="submit">Login</button></a></div>-->
+<!--        <div class="register"><a href="registration"><button type="Submit">Register</button></a></div>-->
+<!--      </div>-->
+    </div>
+<div class="success">
+  <div class="success-box">
+    <div class="success-icon">✅</div>
+    <div class="success-message">Money Transfer Successfully!</div>
+    <div class="details">
+        <div>To:<span>{{receiver_name}}</span></div>
+        <div>Mobile number:<span>{{receiver_mobile}}</span></div>
+        <div>Amount:<span>₹{{receiver_amount}}</span></div>
+        <div>Date:<span id="date"></span></div>
+        <div>Time:<span id="time"></span></div>
+        <div>Method:<span>UPI</span></div>
+    </div>
+    <a class="back-btn" href="home">Done</a>
+  </div>
+    <form action="">
+        <input type="hidden" name="pin" value="{{pin}}">
+          <input type="hidden" name="upi_id" value="{{upi_id}}" >
+          <input type="hidden" name="mobile" value="{{mobile}}" >
+           <input type="hidden" name="amount" value="{{amount}}" >
+           <input type="hidden" name="upi_pin" value="{{upi_pin}}" >
+           <input type="hidden" name="upi_amount" value="{{upi_amount}}" >
+    </form>
+</div>
+ <div class="footer">
+      <div>
+      <a href="home"><button style="font-size:large;"><i class="fa fa-home"><br> Home</i></button></a>
+      <a href="search-page"><button style="font-size:large;"><i class="fa fa-search"><br> Search</i></button></a>
+      <a href="scanner"><button style="font-size:35px;"><i class='fa fa-qrcode'></i></button></a>
+      <a href="alert-page"><button style="font-size:large;"><i class="fa fa-bell"><br> Alerts</i></button></a>
+      <a href="history"><button style="font-size:large;"><i class='fa fa-history'><br> History</i></button></a>
+</div>
+      </div>
+<script>
+    const date = new Date();
+    days=date.getDate()
+    month=date.getMonth()+1
+    year=date.getFullYear()
+    fulldate=days+"/"+month+"/"+year
+    console.log(fulldate)
+    time = date.toLocaleTimeString();
+    dates = date.toDateString();
+    document.getElementById("time").innerHTML = time;
+    document.getElementById("date").innerHTML = fulldate;
+</script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Loans</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+    }
+    .container1 {
+      max-width: 600px;
+      margin: 30px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .header {
+      background: #5f2c82;
+      color: white;
+      padding: 15px;
+      font-size: 20px;
+      text-align: center;
+      border-radius: 10px 10px 0 0;
+      margin-bottom:3%;
+    }
+
+    .loan-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-left: 6px solid #4c2edf;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+
+    }
+    .loan-card div{
+    display:flex;
+    justify-content:space-between;
+    }
+    .loan-card h3 {
+      margin: 0 0 10px;
+      color:#5f2c82;
+      text-align:center;
+    }
+
+    .loan-info {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .status {
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      display: inline-block;
+    }
+
+    .active {
+      background: #e0f7e9;
+      color: #2e7d32;
+    }
+
+    .pending {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .btn {
+      background: #5f2c82;
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      margin-top: 20px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .loan-card {
+        padding: 15px;
+      }
+
+      .view-btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+      }
+    }
+            .phonepe{
+  background:linear-gradient(90deg, #5f2c82, #49a09d);
+  color:white;
+  display:flex;
+justify-content:space-between;
+padding:15px;
+margin-bottom:20px;
+border-radius: 10px 10px 10px 10px;
+
+  }
+  .phone{
+  font-size:40px;
+  font-family:serif;
+  }
+  .div1{
+  display:flex;
+      justify-content: flex-end;
+    align-items: center;
+margin-right:5%;
+  }
+  .login{
+  margin-right:10%;
+  }
+  .login button{
+  background:white;
+  margin-right:3%;
+  padding: 12px;
+font-size:17px;
+font-weight:600;
+border-radius:20px;
+border:none;
+color:#5f2c82;
+  }
+  .login button:hover{
+  background:#5f2c82;
+  color:white;
+  }
+  .register button{
+  background:white;
+  margin-right:5%;
+  padding: 12px;
+  font-size:17px;
+  font-weight:600;
+border-radius:20px;
+border:none;
+color:#5f2c82;
+  }
+  .register button:hover{
+  background:#5f2c82;
+  color:white;
+  }
+  .footer{
+  background:#5f2c82;
+  color:white;
+border-radius: 10px 10px 10px 10px;
+margin-top:5px;
+position:sticky;
+bottom:0;
+  }
+  .footer a{
+  padding: 10px 30px;
+  }
+  .footer div{
+  display:flex;
+  justify-content:center;
+  }
+
+  .footer button{
+  border:none;
+  background: white;
+  color:#5f2c82;
+   padding: 10px 16px;
+  border-radius: 10px 10px 10px 10px;
+
+  }
+  </style>
+</head>
+<body>
+{{interest}}
+<div class="phonepe">
+     <a href="home" style="color:white;text-decoration:none;"><div class="phone">
+       Phonepe
+     </div></a>
+<!--      <div class="div1">-->
+<!--        <div class="login"><a href="login-page"><button type="submit">Login</button></a></div>-->
+<!--        <div class="register"><a href="registration"><button type="Submit">Register</button></a></div>-->
+<!--      </div>-->
+
+    </div>
+<div class="container1">
+<div class="container">
+    <div class="header">💼 My Loan Accounts</div>
+    <form action="my-loan" method="POST" id="rechargeForm">
+    {% csrf_token %}
+ {% for i in all_loans %}
+  <div class="loan-card" onclick="submit({{i.mobile}})">
+
+    <h3>{{i.loan_type}}</h3>
+      <div class="loan-info"><strong>Id:</strong>{{i.id}}</div>
+    <div class="loan-info"><strong>Amount:</strong> ₹{{i.loan_amount}}</div>
+    <div class="loan-info"><strong>Tenure:</strong>{{i.tenure}}Months</div>
+    <div class="loan-info"><strong>EMI:</strong> ₹{{i.monthly_emi}} / month</div>
+    <div class="loan-info"><strong>Status:</strong> <span class="status active">{{i.status}}</span></div>
+    <button  class="btn" type="submit">View Details</button>
+
+  </div>
+          {% endfor %}
+         <input type="hidden" name="interest_rate" value="{{interest}}">
+        <input type="hidden" name="mobile" id="number">
+</form>
+<!--  <div class="loan-card">-->
+<!--    <h3>Car Loan</h3>-->
+<!--       <div class="loan-info"><strong>Id:</strong>2</div>-->
+<!--    <div class="loan-info"><strong>Amount:</strong> ₹5,00,000</div>-->
+<!--    <div class="loan-info"><strong>Tenure:</strong> 60 Months</div>-->
+<!--    <div class="loan-info"><strong>EMI:</strong> ₹10,500 / month</div>-->
+<!--    <div class="loan-info"><strong>Status:</strong> <span class="status pending">Pending</span></div>-->
+<!--    <a href="my-loan" class="view-btn">View Details</a>-->
+<!--  </div>-->
+
+<!--  <div class="loan-card">-->
+<!--    <h3>Home Loan</h3>-->
+<!--       <div class="loan-info"><strong>Id:</strong>3</div>-->
+<!--    <div class="loan-info"><strong>Amount:</strong> ₹15,00,000</div>-->
+<!--    <div class="loan-info"><strong>Tenure:</strong> 240 Months</div>-->
+<!--    <div class="loan-info"><strong>EMI:</strong> ₹12,300 / month</div>-->
+<!--    <div class="loan-info"><strong>Status:</strong> <span class="status active">Active</span></div>-->
+<!--    <a href="my-loan" class="view-btn">View Details</a>-->
+<!--  </div>-->
+</div>
+</div>
+<div class="footer">
+      <div>
+      <a href="home"><button style="font-size:large;"><i class="fa fa-home"><br> Home</i></button></a>
+      <a href=""><button style="font-size:large;"><i class="fa fa-search"><br> Search</i></button></a>
+      <a href=""><button style="font-size:35px;"><i class='fa fa-qrcode'></i></button></a>
+      <a href=""><button style="font-size:large;"><i class="fa fa-bell"><br> Alerts</i></button></a>
+      <a href=""><button style="font-size:large;"><i class='fa fa-history'><br> History</i></button></a>
+</div>
+ </div>
+<script>
+    function submit(mobile){
+    document.getElementById("number").value = mobile;
+    document.getElementById("rechargeForm").submit();
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--  <meta charset="UTF-8" />-->
+<!--  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>-->
+<!--  <title>PhonePe - Single Page Recharge</title>-->
+<!--  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" />-->
+<!--  <style>-->
+<!--    :root {-->
+<!--      &#45;&#45;primary: #5f2c82;-->
+<!--      &#45;&#45;bg: #f1f3f5;-->
+<!--    }-->
+<!--    body {-->
+<!--      margin: 0;-->
+<!--      font-family: 'Segoe UI', sans-serif;-->
+<!--      background: var(&#45;&#45;bg);-->
+<!--    }-->
+<!--    .phonepe {-->
+<!--      background: linear-gradient(90deg, #5f2c82, #49a09d);-->
+<!--      color: white;-->
+<!--      padding: 15px;-->
+<!--      font-size: 32px;-->
+<!--      text-align: center;-->
+<!--      font-family: serif;-->
+<!--      border-radius: 0 0 10px 10px;-->
+<!--    }-->
+<!--    .container {-->
+<!--      max-width: 500px;-->
+<!--      margin: 30px auto;-->
+<!--      background: white;-->
+<!--      padding: 25px;-->
+<!--      border-radius: 15px;-->
+<!--      box-shadow: 0 4px 15px rgba(0,0,0,0.1);-->
+<!--    }-->
+<!--    .section { display: none; }-->
+<!--    .section.active { display: block; }-->
+<!--    label {-->
+<!--      display: block;-->
+<!--      margin-top: 20px;-->
+<!--      font-weight: 500;-->
+<!--    }-->
+<!--    input{-->
+<!--      width: 94%;-->
+<!--      padding: 12px;-->
+<!--      font-size: 16px;-->
+<!--      border-radius: 8px;-->
+<!--      border: 1px solid #ccc;-->
+<!--      margin-top: 5px;-->
+<!--    }-->
+<!--     select {-->
+<!--      width: 100%;-->
+<!--      padding: 12px;-->
+<!--      font-size: 16px;-->
+<!--      border-radius: 8px;-->
+<!--      border: 1px solid #ccc;-->
+<!--      margin-top: 5px;-->
+<!--     }-->
+
+<!--    .header {-->
+<!--      background: #5f2c82;-->
+<!--      color: white;-->
+<!--      padding: 20px;-->
+<!--      text-align: center;-->
+<!--      border-radius: 10px 10px 0 0;-->
+<!--      font-size: 20px;-->
+<!--      font-weight: bold;-->
+<!--    }-->
+
+<!--    .btn {-->
+<!--      width: 100%;-->
+<!--      margin-top: 25px;-->
+<!--      background: #5f2c82;-->
+<!--      color: white;-->
+<!--      border: none;-->
+<!--      padding: 14px;-->
+<!--      font-size: 16px;-->
+<!--      font-weight: bold;-->
+<!--      border-radius: 30px;-->
+<!--      cursor: pointer;-->
+<!--      transition: 0.3s;-->
+<!--      text-align:center;-->
+<!--    }-->
+<!--    .plan-card, .upi-card, .details {-->
+<!--      background: #f1f3f5;-->
+<!--      padding: 15px;-->
+<!--      border-radius: 10px;-->
+<!--      margin: 10px 0;-->
+<!--    }-->
+<!--    .pin-inputs input {-->
+<!--      width: 40px;-->
+<!--      height: 40px;-->
+<!--      font-size: 24px;-->
+<!--      text-align: center;-->
+<!--      border: 2px solid #ccc;-->
+<!--      border-radius: 10px;-->
+<!--      margin: 5px;-->
+<!--    }-->
+<!--    .success-message {-->
+<!--      text-align: center;-->
+<!--      font-size: 20px;-->
+<!--      font-weight: bold;-->
+<!--      color: var(&#45;&#45;primary);-->
+<!--      margin: 20px 0;-->
+<!--    }-->
+<!--    .details div {-->
+<!--      display: flex;-->
+<!--      justify-content: space-between;-->
+<!--      padding: 5px 0;-->
+<!--    }-->
+<!--      .phonepe{-->
+<!--  background:linear-gradient(90deg, #5f2c82, #49a09d);-->
+<!--  color:white;-->
+<!--  display:flex;-->
+<!--justify-content:space-between;-->
+<!--padding:15px;-->
+<!--margin-bottom:20px;-->
+<!--border-radius: 10px 10px 10px 10px;-->
+
+<!--  }-->
+<!--  .phone{-->
+<!--  font-size:40px;-->
+<!--  font-family:serif;-->
+<!--  }-->
+<!--  .div1{-->
+<!--  display:flex;-->
+<!--      justify-content: flex-end;-->
+<!--    align-items: center;-->
+<!--margin-right:5%;-->
+<!--  }-->
+<!--  .login{-->
+<!--  margin-right:10%;-->
+<!--  }-->
+<!--  .login button{-->
+<!--  background:white;-->
+<!--  margin-right:3%;-->
+<!--  padding: 12px;-->
+<!--font-size:17px;-->
+<!--font-weight:600;-->
+<!--border-radius:20px;-->
+<!--border:none;-->
+<!--color:#5f2c82;-->
+<!--  }-->
+<!--  .login button:hover{-->
+<!--  background:#5f2c82;-->
+<!--  color:white;-->
+<!--  }-->
+<!--  .register button{-->
+<!--  background:white;-->
+<!--  margin-right:5%;-->
+<!--  padding: 12px;-->
+<!--  font-size:17px;-->
+<!--  font-weight:600;-->
+<!--border-radius:20px;-->
+<!--border:none;-->
+<!--color:#5f2c82;-->
+<!--  }-->
+<!--  .register button:hover{-->
+<!--  background:#5f2c82;-->
+<!--  color:white;-->
+<!--  }-->
+<!--  .footer{-->
+<!--  background:#5f2c82;-->
+<!--  color:white;-->
+<!--border-radius: 10px 10px 10px 10px;-->
+<!--margin-top:5px;-->
+<!--position:sticky;-->
+<!--bottom:0;-->
+<!--  }-->
+<!--  .footer a{-->
+<!--  padding: 10px 30px;-->
+<!--  }-->
+<!--  .footer div{-->
+<!--  display:flex;-->
+<!--  justify-content:center;-->
+<!--  }-->
+
+<!--  .footer button{-->
+<!--  border:none;-->
+<!--  background: white;-->
+<!--  color:#5f2c82;-->
+<!--   padding: 10px 16px;-->
+<!--  border-radius: 10px 10px 10px 10px;-->
+
+<!--  }-->
+
+<!--       .plans {-->
+<!--&lt;!&ndash;      display: grid;&ndash;&gt;-->
+<!--&lt;!&ndash;      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));&ndash;&gt;-->
+<!--&lt;!&ndash;      gap: 15px;&ndash;&gt;-->
+<!--      margin-top: 20px;-->
+
+<!--    }-->
+
+<!--    .plan-card {-->
+<!--      background: #f1f3f5;-->
+<!--      padding: 16px;-->
+<!--      border-radius: 10px;-->
+<!--      box-shadow: 0 2px 5px rgba(0,0,0,0.05);-->
+<!--      margin-top:20px;-->
+<!--    }-->
+
+<!--    .plan-price {-->
+<!--      font-size: 20px;-->
+<!--      font-weight: bold;-->
+<!--      color: var(&#45;&#45;primary);-->
+<!--    }-->
+
+<!--    .plan-details {-->
+<!--      font-size: 14px;-->
+<!--      margin: 10px 0;-->
+<!--    }-->
+
+<!--    .recharge-btn {-->
+<!--      background: #5f2c82;-->
+<!--      color: white;-->
+<!--      padding: 10px;-->
+<!--      width: 100%;-->
+<!--      border: none;-->
+<!--      border-radius: 20px;-->
+<!--      cursor: pointer;-->
+<!--      font-weight: bold;-->
+<!--      font-size: 14px;-->
+<!--      transition: background 0.3s;-->
+<!--    }-->
+<!--      .plan-card {-->
+<!--      background: #f1f3f5;-->
+<!--      padding: 16px;-->
+<!--      border-radius: 10px;-->
+<!--      box-shadow: 0 2px 5px rgba(0,0,0,0.05);-->
+<!--      margin-top:20px;-->
+<!--       margin-bottom:20px;-->
+<!--    }-->
+
+<!--    .plan-price {-->
+<!--      font-size: 20px;-->
+<!--      font-weight: bold;-->
+<!--      color:#5f2c82;-->
+<!--    }-->
+
+<!--    .plan-details {-->
+<!--      font-size: 14px;-->
+<!--      margin: 10px 0;-->
+<!--    }-->
+
+<!--  </style>-->
+<!--</head>-->
+<!--<body>-->
+<!-- <div class="phonepe">-->
+<!--     <a href="home" style="color:white;text-decoration:none;"><div class="phone">-->
+<!--       Phonepe-->
+<!--     </div></a>-->
+<!--    </div>-->
+<!--  <div class="container">-->
+<!--    &lt;!&ndash; Section 1: Recharge Form &ndash;&gt;-->
+<!--    <div class="section active" id="recharge-form">-->
+<!--     <div class="header">-->
+<!--      <i class="fa fa-mobile"></i> Mobile Recharge-->
+<!--    </div>-->
+<!--        <form action="">-->
+
+<!--    &lt;!&ndash; Section 3: UPI Accounts &ndash;&gt;-->
+<!--    <div class="section" id="upi">-->
+<!--      <div class="header">Select UPI Account</div>-->
+<!--      <div class="upi-card" onclick="selectUPI('bhargavi@hdfcbank')">HDFC - bhargavi@hdfcbank</div>-->
+<!--      <div class="upi-card" onclick="selectUPI('bhargavi@sbi')">SBI - bhargavi@sbi</div>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Section 4: Enter PIN &ndash;&gt;-->
+<!--    <div class="section" id="pin">-->
+<!--      <div class="header">Enter PIN</div>-->
+<!--      <div class="pin-inputs">-->
+<!--        <input type="password" maxlength="1" id="pin1" oninput="moveNext(this, 'pin2')">-->
+<!--        <input type="password" maxlength="1" id="pin2" oninput="moveNext(this, 'pin3')">-->
+<!--        <input type="password" maxlength="1" id="pin3" oninput="moveNext(this, 'pin4')">-->
+<!--        <input type="password" maxlength="1" id="pin4">-->
+<!--      </div>-->
+<!--      <button onclick="confirmPIN()">Confirm</button>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Section 5: Success &ndash;&gt;-->
+<!--    <div class="section" id="success">-->
+<!--      <div class="success-message">✅ Recharge Successful!</div>-->
+<!--      <div class="details">-->
+<!--        <div>To:<span>j.bhargavi</span></div>-->
+<!--        <div>Mobile:<span id="mob"></span></div>-->
+<!--        <div>Amount:<span id="amt"></span></div>-->
+<!--        <div>Date:<span id="date"></span></div>-->
+<!--        <div>Time:<span id="time"></span></div>-->
+<!--        <div>Method:<span>UPI</span></div>-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--<div class="footer">-->
+<!--      <div>-->
+<!--      <a href="home"><button style="font-size:large;"><i class="fa fa-home"><br> Home</i></button></a>-->
+<!--      <a href="search-page"><button style="font-size:large;"><i class="fa fa-search"><br> Search</i></button></a>-->
+<!--      <a href="scanner"><button style="font-size:35px;"><i class='fa fa-qrcode'></i></button></a>-->
+<!--      <a href="alert-page"><button style="font-size:large;"><i class="fa fa-bell"><br> Alerts</i></button></a>-->
+<!--      <a href="history"><button style="font-size:large;"><i class='fa fa-history'><br> History</i></button></a>-->
+<!--</div>-->
+<!--      </div>-->
+<!--  <script>-->
+<!--    let selectedAmount = 0;-->
+<!--    function showSection(id) {-->
+<!--      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));-->
+<!--      document.getElementById(id).classList.add('active');-->
+<!--    }-->
+
+<!--    function selectPlan(amount) {-->
+<!--      selectedAmount = amount;-->
+<!--      showSection('upi');-->
+<!--    }-->
+
+<!--    function selectUPI(upiId) {-->
+<!--      showSection('pin');-->
+<!--    }-->
+
+<!--    function moveNext(current, nextId) {-->
+<!--      if (current.value.length === 1) document.getElementById(nextId).focus();-->
+<!--    }-->
+
+<!--    function confirmPIN() {-->
+<!--      const pin = ["pin1","pin2","pin3","pin4"].map(id => document.getElementById(id).value).join('');-->
+<!--      if (pin.length === 4) {-->
+<!--        const now = new Date();-->
+<!--        document.getElementById('mob').innerText = document.getElementById('mobile').value;-->
+<!--        document.getElementById('amt').innerText = `₹${selectedAmount}`;-->
+<!--        document.getElementById('date').innerText = now.toLocaleDateString();-->
+<!--        document.getElementById('time').innerText = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});-->
+<!--        showSection('success');-->
+<!--      } else {-->
+<!--        alert('Please enter 4-digit PIN');-->
+<!--      }-->
+<!--    }-->
+<!--  </script>-->
+<!--</body>-->
+<!--</html>-->

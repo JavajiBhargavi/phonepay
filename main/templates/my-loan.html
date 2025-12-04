@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loan EMI Details</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f6f8;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .header {
+      background: #5f2c82;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      border-radius: 10px 10px 0 0;
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 3%;
+    }
+
+    .info {
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    .info strong {
+      width: 150px;
+      display: inline-block;
+      color: #333;
+    }
+
+    .status {
+      color: #ff9800;
+      font-weight: bold;
+    }
+
+    .success {
+      color: #4caf50;
+    }
+
+    .btn, .action-btn {
+      background: #5f2c82;
+      color: white;
+      padding: 10px 20px;
+      margin: 10px 5px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size:17px;
+    }
+
+    .btn-block {
+      display: block;
+      margin: 30px auto 0;
+      text-align: center;
+    }
+
+    .actions {
+      text-align: center;
+      margin-top: 20px;
+      display:flex;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      margin-top: 25px;
+
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px;
+      font-weight: bold;
+      background: #ddd;
+      color: #333;
+      border: none;
+      border-radius: 6px 6px 0 0;
+      cursor: pointer;
+      margin: 0 2px;
+      font-size:17px;
+    }
+
+    .tab-btn.active {
+      background: #4c2edf;
+      color: white;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+<!--      margin-top: 10px;-->
+      font-size: 15px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #4c2edf;
+      color: white;
+    }
+
+    .paid {
+      color: green;
+      font-weight: bold;
+    }
+
+    .pending {
+      color: #ff9800;
+      font-weight: bold;
+    }
+
+    .pay-btn {
+      background-color: #4c2edf;
+      color: white;
+      padding: 6px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+
+    }
+
+    .pay-btn:disabled {
+      background: #ccc;
+      cursor: default;
+    }
+
+ .phonepe{
+  background:linear-gradient(90deg, #5f2c82, #49a09d);
+  color:white;
+  display:flex;
+justify-content:space-between;
+padding:15px;
+margin-bottom:20px;
+border-radius: 10px 10px 10px 10px;
+
+  }
+  .phone{
+  font-size:40px;
+  font-family:serif;
+  }
+  .div1{
+  display:flex;
+      justify-content: flex-end;
+    align-items: center;
+margin-right:5%;
+  }
+  .login{
+  margin-right:10%;
+  }
+  .login button{
+  background:white;
+  margin-right:3%;
+  padding: 12px;
+font-size:17px;
+font-weight:600;
+border-radius:20px;
+border:none;
+color:#5f2c82;
+  }
+  .login button:hover{
+  background:#5f2c82;
+  color:white;
+  }
+  .register button{
+  background:white;
+  margin-right:5%;
+  padding: 12px;
+  font-size:17px;
+  font-weight:600;
+border-radius:20px;
+border:none;
+color:#5f2c82;
+  }
+  .register button:hover{
+  background:#5f2c82;
+  color:white;
+  }
+  .footer{
+  background:#5f2c82;
+  color:white;
+border-radius: 10px 10px 10px 10px;
+margin-top:5px;
+position:sticky;
+bottom:0;
+  }
+  .footer a{
+  padding: 10px 30px;
+  }
+  .footer div{
+  display:flex;
+  justify-content:center;
+  }
+
+  .footer button{
+  border:none;
+  background: white;
+  color:#5f2c82;
+   padding: 10px 16px;
+  border-radius: 10px 10px 10px 10px;
+
+  }
+
+
+  </style>
+</head>
+<body>
+{{mobile}}
+{{loan_id}}
+{{tenure}}
+{{interest}}
+{{remaining_balance}}
+{{loan_type}}
+<div class="phonepe">
+     <a href="home" style="color:white;text-decoration:none;"><div class="phone">
+       Phonepe
+     </div></a>
+<!--      <div class="div1">-->
+<!--        <div class="login"><a href="login-page"><button type="submit">Login</button></a></div>-->
+<!--        <div class="register"><a href="registration"><button type="Submit">Register</button></a></div>-->
+<!--      </div>-->
+    </div>
+
+<div class="container">
+  <div class="header">💸 My Loan and EMI Details</div>
+  <form >
+<div class="info"><strong>Id:</strong>{{loan_id}}</div>
+  <div class="info"><strong>Loan Type:</strong> {{loan_type}}</div>
+  <div class="info"><strong>Loan Amount:</strong> ₹{{loan_amount}}</div>
+  <div class="info"><strong>Tenure:</strong>{{tenure}} Months</div>
+<!--  <div class="info"><strong>Reference ID:</strong> LOAN20250625001</div>-->
+  <div class="info"><strong>Status:</strong> <span class="status" id="status">{{status}}</span></div>
+     <input type="hidden" name="mobile" value="{{mobile}}">
+    <input type="hidden" name="loan_id" value="{{loan_id}}">
+      <input type="hidden" name="loan_type" value="{{loan_type}}">
+     <input type="hidden" name="tenure" id="tenure" value="{{tenure}}">
+      <input type="hidden" name="interest_rate" value="{{interest}}">
+      <input type="hidden" name="balance" value="{{remaining_balance}}" >
+  </form>
+  <!-- Post Payment and Pre-Close Buttons -->
+  <div class="actions">
+    <form action="part-payments" method="POST">
+        {% csrf_token %}
+    <button class="action-btn" id="part">Part Payment</button>
+        <input type="hidden" name="mobile" value="{{mobile}}">
+    <input type="hidden" name="loan_id" value="{{loan_id}}">
+     <input type="hidden" name="tenure"  value="{{tenure}}">
+        <input type="hidden" name="interest_rate" value="{{interest}}">
+        <input type="hidden" name="balance" value="{{remaining_balance}}" >
+        <input type="hidden" name="loan_type" value="{{loan_type}}">
+    </form>
+    <form action="pre-close" method="POST">
+         {% csrf_token %}
+    <button class="action-btn" id="pre">Pre-Close</button>
+         <input type="hidden" name="interest_rate" value="{{interest}}">
+        <input type="hidden" name="mobile" value="{{mobile}}">
+        <input type="hidden" name="loan_id" value="{{loan_id}}">
+     <input type="hidden" name="count" value="{{paid_count}}" >
+        <input type="hidden" name="tenure" value="{{tenure}}">
+        <input type="hidden" name="balance" value="{{remaining_balance}}" >
+
+    </form>
+  </div>
+
+  <!-- Toggle Tabs -->
+  <div class="tabs">
+    <button id="tabAll" class="tab-btn active" onclick="showTab('all')">🔁 All</button>
+    <button id="tabLoan" class="tab-btn" onclick="showTab('loan')">💳 Loan Payments</button>
+  </div>
+
+  <!-- EMI Schedule -->
+  <div id="allTab">
+<!--    <h3>📅 EMI Schedule</h3>-->
+    <form action="loan-upi-accounts" method="POST"  id="form">
+      {% csrf_token %}
+    <table>
+      <thead>
+        <tr>
+          <th>EMI No.</th>
+          <th>Due Date</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for i in all_emi %}
+        <tr >
+          <td>{{ forloop.counter }}</td>
+          <td>{{i.due_date}}</td>
+          <td>₹{{i.emi_amount}}</td>
+          <td class="pending" id="paid_{{i.id}}">{{i.status}}</td>
+          <td><button class="pay-btn"  onclick="loan({{i.id}}, this)" id="btn_{{i.id}}">Pay Now</button></td>
+
+        </tr>
+       {% endfor %}
+      </tbody>
+    </table>
+        <input type="hidden" name="my_id" id="my_id">
+       <input type="hidden" name="mobile" value="{{mobile}}">
+       <input type="hidden" name="loan_id" value="{{loan_id}}">
+         <input type="hidden" name="interest_rate" value="{{interest}}">
+    </form>
+  </div>
+
+  <!-- Loan Payments History -->
+  <div id="loanTab" style="display:none;">
+<!--    <h3>📘 Loan Payments History</h3>-->
+    <form >
+    <table>
+      <thead>
+        <tr>
+          <th>Txn ID</th>
+          <th>Date</th>
+          <th>Amount</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for i in all_loans %}
+        <tr>
+          <td>{{i.loan_id}}</td>
+          <td>{{i.date}}</td>
+          <td>₹{{i.paid_amount}}</td>
+          <td>{{i.status}}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+         <input type="hidden" name="my_id" value="{{my_id}}">
+        <input type="hidden" name="mobile" value="{{mobile}}">
+       <input type="hidden" name="loan_id" value="{{loan_id}}">
+         <input type="hidden" name="interest_rate" value="{{interest}}">
+    </form>
+  </div>
+
+  <a href="home" class="btn btn-block">← Back to Home</a>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+      <div>
+      <a href="home"><button style="font-size:large;"><i class="fa fa-home"><br> Home</i></button></a>
+      <a href="search-page"><button style="font-size:large;"><i class="fa fa-search"><br> Search</i></button></a>
+      <a href="scanner"><button style="font-size:35px;"><i class='fa fa-qrcode'></i></button></a>
+      <a href="alert-page"><button style="font-size:large;"><i class="fa fa-bell"><br> Alerts</i></button></a>
+      <a href="history"><button style="font-size:large;"><i class='fa fa-history'><br> History</i></button></a>
+</div>
+      </div>
+<script>
+function loan(myId, btn) {
+  const statusCell = document.getElementById('paid_' + myId);
+  const statusText = statusCell.textContent.trim().toLowerCase();
+
+  if (statusText === 'pending') {
+    // Proceed with payment
+    btn.textContent = 'Processing...';
+    btn.disabled = true;
+    document.getElementById('my_id').value = myId;
+    document.getElementById('form').submit();
+
+  } else if (statusText === 'paid') {
+    // Immediately mark as already paid
+    statusCell.classList.add('paid');
+    btn.textContent = 'Paid';
+    btn.disabled = true;
+  }
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('td[id^="paid_"]').forEach(td => {
+    const text = td.textContent.trim().toLowerCase();
+    const id = td.id.split('_')[1];
+    const btn = document.getElementById('btn_' + id);
+
+    if (text === 'paid') {
+      td.classList.add('paid');
+      if (btn) {
+        btn.textContent = 'Paid';
+        btn.disabled = true;
+      }
+    } else if (text === 'pending') {
+      td.classList.add('pending');
+      if (btn) {
+        btn.classList.add('pending-btn');
+      }
+    }
+  });
+});
+
+
+
+  function showTab(tab) {
+    const all = document.getElementById('allTab');
+    const loan = document.getElementById('loanTab');
+    const btnAll = document.getElementById('tabAll');
+    const btnLoan = document.getElementById('tabLoan');
+
+    if (tab === 'all') {
+      all.style.display = 'block';
+      loan.style.display = 'none';
+      btnAll.classList.add('active');
+      btnLoan.classList.remove('active');
+    } else {
+      all.style.display = 'none';
+      loan.style.display = 'block';
+      btnAll.classList.remove('active');
+      btnLoan.classList.add('active');
+    }
+
+  }
+
+       status1 = document.getElementById('status').innerHTML;
+       console.log(status1)
+       if(status1 == "completed"){
+         btn=document.getElementById('part');
+         btn.disabled = true;
+         btn1=document.getElementById('pre');
+         btn1.disabled = true;
+       }
+    const date = new Date();
+    days=date.getDate()
+    month=date.getMonth()+1
+    year=date.getFullYear()
+    fulldate=days+"/"+month+"/"+year
+    console.log(fulldate)
+    time = date.toLocaleTimeString();
+    dates = date.toDateString();
+    document.getElementById("time").innerHTML = time;
+    document.getElementById("date").innerHTML = fulldate;
+</script>
+
+</body>
+</html>
